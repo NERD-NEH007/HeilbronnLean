@@ -13,6 +13,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24985575"
     description: "HeilbronnLean, all versions"
+  - type: doi
+    value: "10.5281/zenodo.24986725"
+    description: "HeilbronnLean v1.1.0"
 references:
   - type: article
     title: "The smallest triangles at a Heilbronn optimum: a stress bound and a rank conjecture"

@@ -1,13 +1,13 @@
 /-
-ConjM1/StatementChecks.lean: sanity checks of the DEFINITIONS in ConjM1/Statement.lean. They prove nothing of the
+StressBound/StatementChecks.lean: sanity checks of the DEFINITIONS in StressBound/Statement.lean. They prove nothing of the
 paper; they check that the definitions mean what the paper says.
 * `D_eq`: D_S is the familiar (x_j - x_i)(y_k - y_i) - (x_k - x_i)(y_j - y_i).
 * `D_expand`: D_S(X + h V) = D_S(X) + h <gradD S X, V> + h² D_S(V). The linear term of D_S at X is therefore
   <gradD S X, ·>, i.e. `gradD` IS the gradient of D_S (D_S is quadratic, so this identity determines it).
 -/
-import ConjM1.Statement
+import StressBound.Statement
 
-namespace ConjM1
+namespace StressBound
 
 variable {n : ℕ}
 
@@ -28,4 +28,4 @@ theorem D_expand (S : Tri n) (X V : Config n) (h : ℝ) :
     smul_eq_mul, one_ne_zero, if_false, Fin.isValue]
   ring
 
-end ConjM1
+end StressBound

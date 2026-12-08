@@ -1,10 +1,12 @@
-# ConjM1: the Conjecture M paper, Section 2 (Theorems 2.1 and 2.2)
+# StressBound: Section 2 of "The smallest triangles at a Heilbronn optimum: a stress bound and a rank conjecture" (10.5281/zenodo.24961371)
+
+Theorem 2.1 (identity stresses) and Theorem 2.2 (Maxwell bound for ties) of the paper, machine-checked in Lean 4 with
+Mathlib.
 
 ## Scope
 - **What is machine-checked:** Theorems 2.1 and 2.2 of the paper, in the pinned form (checked by an independent
-  statement read): the Conjecture M paper, Section 2, Theorems 2.1–2.2. The deviations are listed below.
-- **What is not:** Conjecture M itself (Conjecture 4.1 of the paper) is open. The folder name "ConjM1" refers to this
-  Section 2 work, not to a part of the conjecture.
+  statement read). The deviations are listed below.
+- **What is not:** the paper's rank conjecture (Conjecture 4.1), which is open.
 - **Attainment:** the bound is attained, for every m ≥ 3, by a family of 2m − 5 triangles covering m points (a
   rank pattern; neither a common area nor general position is claimed). In the attaining configuration, p0 and every
   p_a = (a, a) lie on the line y = x, so it is not in general position and has no least area t > 0 as in §2.1. Its
@@ -12,18 +14,22 @@
 
 ## What is checked
 The source is the published v1.2 paper, "The smallest triangles at a Heilbronn optimum: a stress bound and a rank
-conjecture", 10.5281/zenodo.24961371, §2.1–2.3.
+conjecture", 10.5281/zenodo.24961371, §2.1–2.3. Notation as in Section 2 of the paper: P = (p_1, …, p_n) has least
+triangle area t > 0; for a triple S, D_S is twice its signed area and σ_S = sign D_S(P); a tie is a triple of area t;
+for a family T of ties, the tie matrix A_T has row σ_S∇D_S at P; a self-stress is a vector μ with μᵀA_T = 0, and
+s_int = |T| − rank A_T(P) is their number; Z_2 is the space of real 2-cycles of the complex whose triangles are the
+ties, and b_2 is its dimension.
 
-`ConjM1/Statement.lean` (pinned before any proof; its sha256 is in SHA256SUMS) states:
+`StressBound/Statement.lean` (pinned before any proof; its sha256 is in SHA256SUMS) states:
 
-| Paper | Lean (namespace `ConjM1`) |
+| Paper | Lean (namespace `StressBound`) |
 |---|---|
 | Theorem 2.1 (identity stresses): z ↦ (z_S σ_S) maps Z_2 injectively into the self-stresses; each image μ has ∑ μ_S σ_S D_S(P) = 0; hence s_int ≥ b_2 | `identity_stresses` |
 | Theorem 2.2, bound: rank A_T ≤ 2n_T − 5 at every configuration; at least \|T\| − (2n_T − 5) self-stresses | `maxwell_bound` |
 | Theorem 2.2, attainment for every n_T ≥ 3 | `maxwell_attained` (scope: Attainment above, N1 below) |
 | Theorem 2.2, the self-stresses are invariant under affine maps | `stresses_affine_invariant` |
 
-`ConjM1/Release.lean` restates the four theorems word for word under `ConjM1.Release`. Each restatement is
+`StressBound/Release.lean` restates the four theorems word for word under `StressBound.Release`. Each restatement is
 tied to the pinned statement by `rfl` on its type, and is closed by its proof:
 
 | Theorem | Proof module |
@@ -33,7 +39,7 @@ tied to the pinned statement by `rfl` on its type, and is closed by its proof:
 | `maxwell_attained` | `Attain.lean` |
 | `stresses_affine_invariant` | `ProofInv.lean` |
 
-`ConjM1/AxiomAudit.lean` prints the axioms of the four released names. They must be exactly
+`StressBound/AxiomAudit.lean` prints the axioms of the four released names. They must be exactly
 [propext, Classical.choice, Quot.sound]. The pinned names keep the pin's own `sorry` and must show sorryAx; this is the
 audit's built-in check.
 

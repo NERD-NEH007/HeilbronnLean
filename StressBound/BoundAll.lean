@@ -1,6 +1,6 @@
 /-
-ConjM1/BoundAll.lean: Theorem 2.2, the bound at EVERY configuration X (deviation 3 of the pinned statement, taken
-literally), and `maxwell_bound_proof` against the pinned `ConjM1.maxwell_bound`.
+StressBound/BoundAll.lean: Theorem 2.2, the bound at EVERY configuration X (deviation 3 of the pinned statement, taken
+literally), and `maxwell_bound_proof` against the pinned `StressBound.maxwell_bound`.
 
 Route (lower semicontinuity of the rank, in a Gram-determinant form; `isOpen_setOf_linearIndependent` is not at the
 pinned Mathlib):
@@ -12,7 +12,7 @@ pinned Mathlib):
    monic quadratic: among ε = δ/2, δ/3, δ/4 one is not a root.
 5. At that ε: r = rank G(ε) ≤ rank R(ε) ≤ rank A(X + εV) ≤ 2n_T - 5 (`rank_le_of_tri`).
 -/
-import ConjM1.BoundTri
+import StressBound.BoundTri
 import Mathlib.Topology.Instances.Matrix
 import Mathlib.Topology.Algebra.Ring.Real
 import Mathlib.Topology.MetricSpace.Pseudo.Real
@@ -24,7 +24,7 @@ import Mathlib.LinearAlgebra.LinearIndependent.Lemmas
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import Mathlib.Tactic.FunProp
 import Mathlib.Tactic.Positivity
-namespace ConjM1
+namespace StressBound
 
 open Matrix Filter Topology
 
@@ -159,4 +159,4 @@ theorem maxwell_bound_proof (P : Config n) (T : Finset (Tri n)) (hspan : spans P
 /-- The proof has exactly the pinned statement's type. -/
 example : (type_of% @maxwell_bound_proof) = (type_of% @maxwell_bound) := rfl
 
-end ConjM1
+end StressBound

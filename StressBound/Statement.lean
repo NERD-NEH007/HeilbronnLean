@@ -1,5 +1,5 @@
 /-
-ConjM1/Statement.lean: the pinned statement of Section 2 (Theorems 2.1 and 2.2) of the published Conjecture M paper
+StressBound/Statement.lean: the pinned statement of Section 2 (Theorems 2.1 and 2.2) of the published paper
 v1.2, "The smallest triangles at a Heilbronn optimum: a stress bound and a rank conjecture", 10.5281/zenodo.24961371
 (Sections 2.1-2.3).
 
@@ -11,7 +11,7 @@ Definitions (paper Section 2.1-2.2), all concrete:
   p_k - p_i; the determinant of the transpose is the same).
 * `sigma P S = sign D_S(P)` (Mathlib `Real.sign`).
 * `gradD S X` = the gradient of D_S at X, one entry per coordinate (point a, axis c), written out. That it IS the
-  gradient is checked in ConjM1/StatementChecks.lean (`D_expand`: D_S(X + h V) = D_S(X) + h <gradD S X, V> + h² D_S(V)).
+  gradient is checked in StressBound/StatementChecks.lean (`D_expand`: D_S(X + h V) = D_S(X) + h <gradD S X, V> + h² D_S(V)).
 * The tie matrix `tieMatrix P X T` (rows S ∈ T, columns (a, c)): row S = sigma_S(P) ∇D_S(X). The paper's A_T at P is
   `tieMatrix P P T`; at another configuration X the paper keeps the signs of P (the rank does not depend on them).
 * Self-stresses: `selfStresses P T` = {μ ∈ ℝ^T : μᵀ A_T(P) = 0}; `sint P T = |T| - rank A_T(P)` (an integer).
@@ -42,7 +42,7 @@ import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.AffineSpace.AffineSubspace.Defs
 import Mathlib.Data.Real.Sign
 
-namespace ConjM1
+namespace StressBound
 
 open Matrix
 
@@ -135,4 +135,4 @@ theorem stresses_affine_invariant (P : Config n) (T : Finset (Tri n)) (B : Matri
     selfStresses (fun i => B *ᵥ P i + c) T = selfStresses P T := by
   sorry
 
-end ConjM1
+end StressBound

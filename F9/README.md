@@ -1,6 +1,6 @@
 # F9: nine points in a convex region, the lower bound F_9 ≥ α
 
-Paper: 10.5281/zenodo.24868606.
+Paper: "Nine points and their convex hull: a proof of optimality for Heilbronn's problem", 10.5281/zenodo.24868606.
 
 ## What is checked
 "In Lean 4 with Mathlib we have verified the lower bound of Theorem A: there are nine points whose convex hull has area

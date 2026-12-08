@@ -1,8 +1,8 @@
-"""ConjM1: check that the four released statements are the pinned ones, word for word.
+"""StressBound: check that the four released statements are the pinned ones, word for word.
 For each name, the statement is the text from `theorem NAME` up to the first `:=` after it, with all whitespace
 collapsed. Exit 0 only if all four are found in both files and are identical. Used by the CI workflow and by the README's
 build steps.
-  python3 -I ci/stmt_diff_conjm1.py PIN_FILE RELEASE_FILE
+  python3 -I ci/stmt_diff_stressbound.py PIN_FILE RELEASE_FILE
 """
 import re
 import sys

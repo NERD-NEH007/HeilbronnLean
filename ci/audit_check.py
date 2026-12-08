@@ -1,5 +1,5 @@
 """HeilbronnLean: check the `#print axioms` output of the library's audit files against one expected table.
-The audit files are ConjM1/AxiomAudit.lean, F9/AxiomAudit.lean, F9/AxiomAuditRelease.lean and F9/BridgeAudit.lean,
+The audit files are StressBound/AxiomAudit.lean, F9/AxiomAudit.lean, F9/AxiomAuditRelease.lean and F9/BridgeAudit.lean,
 elaborated with `lake env lean` into one log. Exit 0 only if every expected name is printed with the expected axioms
 (every time it is printed), nothing unexpected is printed, and no ofReduceBool / trustCompiler appears.
   exact:  exactly the three standard axioms;
@@ -12,12 +12,13 @@ import sys
 
 STD = {'propext', 'Classical.choice', 'Quot.sound'}
 EXPECT = {}
-# ConjM1: the Conjecture M paper, Section 2, Theorems 2.1-2.2.
-for _n in ('ConjM1.Release.identity_stresses', 'ConjM1.Release.maxwell_bound', 'ConjM1.Release.maxwell_attained',
-           'ConjM1.Release.stresses_affine_invariant', 'ConjM1.D_eq', 'ConjM1.D_expand'):
+# StressBound: Section 2 (Theorems 2.1-2.2) of "The smallest triangles at a Heilbronn optimum: a stress bound and a
+# rank conjecture" (10.5281/zenodo.24961371).
+for _n in ('StressBound.Release.identity_stresses', 'StressBound.Release.maxwell_bound', 'StressBound.Release.maxwell_attained',
+           'StressBound.Release.stresses_affine_invariant', 'StressBound.D_eq', 'StressBound.D_expand'):
     EXPECT[_n] = ('exact', STD)
 for _p in ('identity_stresses', 'maxwell_bound', 'maxwell_attained', 'stresses_affine_invariant'):
-    EXPECT['ConjM1.' + _p] = ('has', 'sorryAx')
+    EXPECT['StressBound.' + _p] = ('has', 'sorryAx')
 # F9: the F_9 lower bound (the upper bound, the value and uniqueness are pinned statements, not proved).
 EXPECT.update({
     'F9.Solution.heilbronn_convex_nine_attained': ('exact', STD),

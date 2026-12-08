@@ -3,7 +3,7 @@
 #   COVERAGE: every module in MODULES has a "Built <m>" line;
 #   ERRORS:   no "error:" line;
 #   SORRY:    "declaration uses `sorry`" only in the pinned statements and in the third-party challenge file, with
-#             exactly the expected count in each (ConjM1/Statement.lean 4, F9/Statement.lean 4,
+#             exactly the expected count in each (StressBound/Statement.lean 4, F9/Statement.lean 4,
 #             F9/Challenge/HeilbronnChallenge.lean 29), and in no other file;
 #   WARNINGS: no other "warning:" line anywhere.
 #   bash ci/check_build.sh BUILD_LOG MODULES
@@ -17,7 +17,7 @@ done
 echo "COVERAGE OK: $(wc -l < "$MODS") modules built in this run"
 if grep -qE "(^|[^a-z])error:" "$BUILD"; then echo "ERROR LINES FOUND"; grep -E "(^|[^a-z])error:" "$BUILD" | head; exit 1; fi
 bad=0
-for spec in ConjM1/Statement.lean:4 F9/Statement.lean:4 F9/Challenge/HeilbronnChallenge.lean:29; do
+for spec in StressBound/Statement.lean:4 F9/Statement.lean:4 F9/Challenge/HeilbronnChallenge.lean:29; do
   f=${spec%:*}; want=${spec##*:}
   got=$(grep 'declaration uses `sorry`' "$BUILD" | grep -c "warning: $f:" || true)
   echo "sorry warnings in $f: $got (expected $want)"

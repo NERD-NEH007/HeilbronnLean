@@ -1,19 +1,19 @@
 /-
-ConjM1/Proof21.lean: proof of Theorem 2.1 (identity stresses), `identity_stresses_proof`, against the pinned
-`ConjM1.identity_stresses` (ConjM1/Statement.lean).
+StressBound/Proof21.lean: proof of Theorem 2.1 (identity stresses), `identity_stresses_proof`, against the pinned
+`StressBound.identity_stresses` (StressBound/Statement.lean).
 
 Route (paper §2.2, proof of Theorem 2.1):
 1. `sum_edge`: summing F against the oriented edge [a,b] gives F(a,b) - F(b,a).
 2. `two_D`: with W(e) = x_{e1} y_{e2} - x_{e2} y_{e1} (the wedge p_a ∧ p_b), 2 D_S = ∑_e ∂S(e) W(e).
 3. `cycle_sum_D`: for z ∈ Z_2, ∑_S z_S D_S(Y) = 0 at EVERY configuration Y.
-4. `cycle_sum_grad`: then ∑_S z_S ∇D_S(P) = 0, read off from `D_expand` (ConjM1/StatementChecks.lean) at Y = P + V.
+4. `cycle_sum_grad`: then ∑_S z_S ∇D_S(P) = 0, read off from `D_expand` (StressBound/StatementChecks.lean) at Y = P + V.
 5. sigma_S² = 1 when D_S(P) ≠ 0, so μ = (z_S sigma_S) is a self-stress; the map is injective; Σ μ_S sigma_S D_S = 0.
 6. s_int ≥ b_2: z ↦ (z_S sigma_S) is an injective linear map carrying Z_2 into the self-stresses, and
    dim(self-stresses) = |T| - rank A_T (rank-nullity for the transpose).
 -/
-import ConjM1.StatementChecks
+import StressBound.StatementChecks
 
-namespace ConjM1
+namespace StressBound
 
 open Matrix
 
@@ -132,4 +132,4 @@ theorem identity_stresses_proof (P : Config n) (T : Finset (Tri n)) (hP : ∀ S 
 /-- The proof has exactly the pinned statement's type. -/
 example : (type_of% @identity_stresses_proof) = (type_of% @identity_stresses) := rfl
 
-end ConjM1
+end StressBound

@@ -1,6 +1,6 @@
 /-
-ConjM1/ProofInv.lean: proof of Theorem 2.2, last clause (the self-stresses are invariant under affine maps),
-`stresses_affine_invariant_proof`, against the pinned `ConjM1.stresses_affine_invariant`.
+StressBound/ProofInv.lean: proof of Theorem 2.2, last clause (the self-stresses are invariant under affine maps),
+`stresses_affine_invariant_proof`, against the pinned `StressBound.stresses_affine_invariant`.
 `Real.sign_mul` is not at the pinned Mathlib, so `sign_mul'` is proved here by cases.
 
 Route (paper §2.3, proof of Theorem 2.2, last sentence):
@@ -11,9 +11,9 @@ Route (paper §2.3, proof of Theorem 2.2, last sentence):
 - `stress_of_affine`: a self-stress at BX + c is one at X (multiply by Bᵀ blockwise; det B · sign(det B) ≠ 0).
 - Equality: apply this to B and to B⁻¹ (X = B⁻¹(BX + c) - B⁻¹c).
 -/
-import ConjM1.Statement
+import StressBound.Statement
 
-namespace ConjM1
+namespace StressBound
 
 open Matrix
 
@@ -129,4 +129,4 @@ theorem stresses_affine_invariant_proof (P : Config n) (T : Finset (Tri n)) (B :
 /-- The proof has exactly the pinned statement's type. -/
 example : (type_of% @stresses_affine_invariant_proof) = (type_of% @stresses_affine_invariant) := rfl
 
-end ConjM1
+end StressBound

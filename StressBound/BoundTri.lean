@@ -1,5 +1,5 @@
 /-
-ConjM1/BoundTri.lean: Theorem 2.2, the bound at a configuration X where some triple S0 of T is nondegenerate
+StressBound/BoundTri.lean: Theorem 2.2, the bound at a configuration X where some triple S0 of T is nondegenerate
 (`rank_le_of_tri`). Paper §2.3, proof of Theorem 2.2: the five trace-free affine velocities lie in the kernel of the
 tie matrix and are independent on an affinely spanning set (Lemma 2.3); the coordinates of the uncovered points
 (zero columns) add 2(n - n_T) more kernel vectors. Here the spanning set is the nondegenerate triangle S0, which is
@@ -10,11 +10,11 @@ b = (t3, t4); u gives arbitrary velocities of the uncovered points. `field X T �
 the kernel of the tie matrix (`field_mem_ker`) and is injective when D_{S0}(X) ≠ 0 (`field_inj_of_tri`).
 So dim ker ≥ 5 + 2(n - n_T), and rank ≤ 2n - 5 - 2(n - n_T) = 2n_T - 5 (rank-nullity).
 -/
-import ConjM1.StatementChecks
+import StressBound.StatementChecks
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.FinCases
-namespace ConjM1
+namespace StressBound
 
 open Matrix
 
@@ -168,4 +168,4 @@ theorem rank_le_of_tri (P X : Config n) (T : Finset (Tri n)) {S0 : Tri n} (hS0 :
   rw [hrank]
   omega
 
-end ConjM1
+end StressBound

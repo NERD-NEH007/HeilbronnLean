@@ -1,6 +1,6 @@
 /-
-ConjM1/Attain.lean: Theorem 2.2, attainment, `maxwell_attained_proof`, against the pinned `ConjM1.maxwell_attained`.
-The pinned statement is proved as written; it is NOT strengthened to ties of a common area (see ConjM1/README.md).
+StressBound/Attain.lean: Theorem 2.2, attainment, `maxwell_attained_proof`, against the pinned `StressBound.maxwell_attained`.
+The pinned statement is proved as written; it is NOT strengthened to ties of a common area (see StressBound/README.md).
 
 Construction for m ≥ 3 points: p0 = (0,0), p1 = (1,0), p2 = (0,1), p_a = (a, a) for a ≥ 3. The triples are
 (0,1,k) for every k ≥ 2 and (0,2,k) for every k ≥ 3, so |T| = 2m - 5 and every point is covered.
@@ -9,10 +9,10 @@ Construction for m ≥ 3 points: p0 = (0,0), p1 = (1,0), p2 = (0,1), p_a = (a, a
   row (0,1,2) gives v(2,y); then row (0,1,a) gives v(a,y) and row (0,2,a) gives v(a,x) for a ≥ 3.
   So dim ker ≤ 5 and rank ≥ 2m - 5 (rank-nullity).
 -/
-import ConjM1.BoundTri
-import ConjM1.Proof21
+import StressBound.BoundTri
+import StressBound.Proof21
 import Mathlib.Tactic.NormNum
-namespace ConjM1
+namespace StressBound
 
 open Matrix
 
@@ -187,4 +187,4 @@ theorem maxwell_attained_proof (m : ℕ) (hm : 3 ≤ m) :
 /-- The proof has exactly the pinned statement's type. -/
 example : (type_of% @maxwell_attained_proof) = (type_of% @maxwell_attained) := rfl
 
-end ConjM1
+end StressBound

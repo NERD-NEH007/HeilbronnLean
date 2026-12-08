@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this library, please cite it as below."
+title: "HeilbronnLean"
+version: "1.1.0"
+doi: "10.5281/zenodo.24985575"
+date-released: "2026-12-08"
+license: Apache-2.0
+repository-code: "https://github.com/NERD-NEH007/HeilbronnLean"
+authors:
+  - family-names: "Hendren"
+    given-names: "Ethan"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.24985575"
+    description: "HeilbronnLean, all versions"
+references:
+  - type: article
+    title: "The smallest triangles at a Heilbronn optimum: a stress bound and a rank conjecture"
+    authors:
+      - family-names: "Hendren"
+        given-names: "Ethan"
+    year: 2026
+    doi: "10.5281/zenodo.24961371"
+  - type: article
+    title: "Nine points and their convex hull: a proof of optimality for Heilbronn's problem"
+    authors:
+      - family-names: "Hendren"
+        given-names: "Ethan"
+    year: 2026
+    doi: "10.5281/zenodo.24868606"

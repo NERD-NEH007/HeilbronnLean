@@ -1,0 +1,17 @@
+name = "HeilbronnLean"
+defaultTargets = ["ConjM1", "F9"]
+
+# One shared pin for every result: Lean v4.33.0 (lean-toolchain) and this Mathlib revision.
+[[require]]
+name = "mathlib"
+git = "https://github.com/leanprover-community/mathlib4.git"
+rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+
+# One library per result, one folder and one namespace each.
+[[lean_lib]]
+name = "ConjM1"
+globs = ["ConjM1.+"]
+
+[[lean_lib]]
+name = "F9"
+globs = ["F9.+"]

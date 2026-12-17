@@ -1,6 +1,6 @@
 # Build HeilbronnLean from scratch and run its checks: file hashes, the pinned statements, the StressBound statement
-# comparison, a clean build of StressBound and F9 (sorry only in the pinned files and the challenge file, no other
-# warnings), and the axiom audit. The steps are those of the README's "Build and check" section.
+# comparison, a clean build of all nine folders (sorry only in the pinned files and the challenge file, and exactly the
+# pinned warning baseline), and the axiom audit. The steps are those of the README's "Build and check" section.
 name: build
 on:
   push:
@@ -18,7 +18,7 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    timeout-minutes: 22
     steps:
       - uses: actions/checkout@v4
       - name: Install elan (elan-init.sh of elan v4.5.0, checked; the toolchain comes from lean-toolchain)
@@ -37,6 +37,13 @@ jobs:
           printf '%s\n' 'd20cd90465d481dd05e5bef2312806a7ee79581d45459c3919c0ea9bb40afc6e  StressBound/Statement.lean' \
             '6b1093803a19b79e81adab6da1076f1b1f5c92a8eb416504b0df26f8fb14d82e  F9/Statement.lean' \
             'b5fcaa40a10ef64ca4ffd4e935d1e364cf386e3a748af1ec146c8cd251b47ffb  F9/Challenge/HeilbronnChallenge.lean' \
+            '53f9a2d127c610af5cab9b03a50af8dc0de49983c63673d112cfd978b367885e  FiveTri/Statement.lean' \
+            '2ba1ae3488ab32886a063c9fa2f8a4be4b2a45e48ad7e8a26264b93b89632f40  Pentagon8/Statement.lean' \
+            'd5fb8d0b810b56ed3e5098b460c40a26d3691ffe4e3fa9c15dd30fe5964d859c  Tetra67/Statement.lean' \
+            '477019053a39c46e30411da9e9894e498459ab75501cd5bcb1b6640e07be78ef  Disk10/Statement.lean' \
+            'be175b3b3045eb8af2b0516fc43f8a5fdf3ad030b900271e50ffdb28f64e61da  Disk7/Statement.lean' \
+            '8d1b63d915a45bb724db9230cd8e8272bf978977590535096a596d02d3e0f7ab  Disk8/Statement.lean' \
+            'f4eb9a5fbf06c6f235f0276b541ae49b3afb62478d157aa84c2a91b892f5a46b  F11/Statement.lean' \
             | sha256sum -c | tee -a "$L/shas.txt"
           sha256sum -c SHA256SUMS | tee "$L/sha256sums.log"
           echo "SHA256SUMS: $(grep -c ': OK$' "$L/sha256sums.log") files OK" | tee -a "$L/shas.txt"
@@ -44,7 +51,7 @@ jobs:
           sed 's/^[0-9a-f]\{64\}  //' SHA256SUMS | LC_ALL=C sort > "$L/listed.txt"
           cmp "$L/tracked.txt" "$L/listed.txt" || { echo 'FILE LIST: tracked files and SHA256SUMS differ'; diff "$L/tracked.txt" "$L/listed.txt"; exit 1; }
           echo "FILE LIST OK: every tracked file is in SHA256SUMS" | tee -a "$L/shas.txt"
-          find StressBound F9 -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > "$L/modules.txt"
+          find StressBound F9 FiveTri Pentagon8 Tetra67 Disk10 Disk7 Disk8 F11 -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > "$L/modules.txt"
           echo "modules: $(wc -l < "$L/modules.txt")" | tee -a "$L/shas.txt"
       - name: StressBound statement comparison (released statements against the pinned ones)
         timeout-minutes: 1
@@ -63,17 +70,27 @@ jobs:
           [ ! -e .lake/build ] || { echo 'NOT CLEAN: .lake/build exists before the build'; exit 1; }
           { lean --version; lake --version; } | tee -a "$L/shas.txt"
           cp lake-manifest.json "$L/lake-manifest.json.txt"
-      - name: Clean build of StressBound and F9, and the build check
-        timeout-minutes: 8
+      - name: Clean build of all folders, and the build check
+        timeout-minutes: 16
         run: |
           L="$RUNNER_TEMP/logs"
-          lake build StressBound F9 2>&1 | tee "$L/build.log"
+          lake build StressBound F9 FiveTri Pentagon8 Tetra67 Disk10 Disk7 Disk8 F11 2>&1 | tee "$L/build.log"
           bash ci/check_build.sh "$L/build.log" "$L/modules.txt" | tee "$L/check.log"
       - name: Axiom audit against the expected table
-        timeout-minutes: 4
+        timeout-minutes: 6
         run: |
           L="$RUNNER_TEMP/logs"
-          for f in StressBound/AxiomAudit.lean F9/AxiomAudit.lean F9/AxiomAuditRelease.lean F9/BridgeAudit.lean; do
+          for f in StressBound/AxiomAudit.lean \
+              F9/AxiomAudit.lean \
+              F9/AxiomAuditRelease.lean \
+              F9/BridgeAudit.lean \
+              FiveTri/AxiomAudit.lean \
+              Pentagon8/AxiomAudit.lean \
+              Tetra67/AxiomAudit.lean \
+              Disk10/AxiomAudit.lean \
+              Disk7/AxiomAudit.lean \
+              Disk8/AxiomAudit.lean \
+              F11/AxiomAudit.lean; do
             echo "== $f" >> "$L/audit.log"
             lake env lean "$f" 2>&1 | tee -a "$L/audit.log"
           done

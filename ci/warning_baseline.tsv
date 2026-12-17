@@ -1,0 +1,14 @@
+# HeilbronnLean known build warnings: exact count per (file, message), the pinned `sorry` warnings included, from
+# clean builds of these sources (Lean 4.33.0, Mathlib db584cd6d46c92f209a44c0f1c829460d327499d). Columns: count, kind
+# (W: a warning line, line and column dropped; L: another line containing 'warning:'), file, message. Read by
+# ci/check_build.sh.
+1	L	-	Hint: The binding can be removed (if unused) or named `_` (if used implicitly). Alternatively, prefix the name with `_` to silence this warning:
+1	W	Disk10/Statement.lean	declaration uses `sorry`
+1	W	Disk7/Statement.lean	declaration uses `sorry`
+1	W	Disk8/Statement.lean	declaration uses `sorry`
+2	W	F11/Statement.lean	declaration uses `sorry`
+29	W	F9/Challenge/HeilbronnChallenge.lean	declaration uses `sorry`
+4	W	F9/Statement.lean	declaration uses `sorry`
+1	W	FiveTri/Basic.lean	Variable name `hhi` is not explicitly referenced.
+4	W	Pentagon8/Sig.lean	This simp argument is unused:
+4	W	StressBound/Statement.lean	declaration uses `sorry`

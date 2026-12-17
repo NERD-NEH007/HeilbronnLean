@@ -1,5 +1,7 @@
 """HeilbronnLean: check the `#print axioms` output of the library's audit files against one expected table.
-The audit files are StressBound/AxiomAudit.lean, F9/AxiomAudit.lean, F9/AxiomAuditRelease.lean and F9/BridgeAudit.lean,
+The audit files are StressBound/AxiomAudit.lean, F9/AxiomAudit.lean, F9/AxiomAuditRelease.lean, F9/BridgeAudit.lean,
+FiveTri/AxiomAudit.lean, Pentagon8/AxiomAudit.lean, Tetra67/AxiomAudit.lean, Disk10/AxiomAudit.lean, Disk7/AxiomAudit.lean,
+Disk8/AxiomAudit.lean and F11/AxiomAudit.lean,
 elaborated with `lake env lean` into one log. Exit 0 only if every expected name is printed with the expected axioms
 (every time it is printed), nothing unexpected is printed, and no ofReduceBool / trustCompiler appears.
   exact:  exactly the three standard axioms;
@@ -31,6 +33,41 @@ EXPECT.update({
     'F9.Release.heilbronn_convex_nine_unique': ('has', 'sorryAx'),
     'bridge_affineEquivalent': ('subset', STD),
 })
+# Disk10: attainment only (the regular nonagon plus its center attains 2 sin(pi/9)^2 sin(2 pi/9)); the upper bound and
+# the equality class are not formalized.
+EXPECT.update({
+    'Disk10.Release.disk_ten_attained': ('exact', STD),
+    'Disk10.inDisk_W': ('exact', STD),
+    'Disk10.leastArea_W': ('exact', STD),
+    'Disk10.disk_ten_attained': ('has', 'sorryAx'),
+})
+# Disk7, Disk8: attainment only (the regular heptagon; the heptagon plus its center). F11: the Cantrell configuration
+# is admissible and gives the lower bound 2/47 <= h_convex 11. Upper bounds are not formalized.
+EXPECT.update({
+    'Disk7.Release.disk_seven_attained': ('exact', STD),
+    'Disk7.inDisk_W': ('exact', STD),
+    'Disk7.leastArea_W': ('exact', STD),
+    'Disk7.disk_seven_attained': ('has', 'sorryAx'),
+    'Disk8.Release.disk_eight_attained': ('exact', STD),
+    'Disk8.inDisk_W': ('exact', STD),
+    'Disk8.leastArea_W': ('exact', STD),
+    'Disk8.disk_eight_attained': ('has', 'sorryAx'),
+    'F11.Release.cantrell_admissible': ('exact', STD),
+    'F11.Release.cantrell_eleven': ('exact', STD),
+    'F11.volume_pC': ('exact', STD),
+    'F11.minTri_pC': ('exact', STD),
+    'F11.tri_check': ('exact', STD),
+    'F11.cantrell_admissible': ('has', 'sorryAx'),
+    'F11.cantrell_eleven': ('has', 'sorryAx'),
+})
+
+# FiveTri and Pentagon8: five points in a triangle of area 1 span a triangle of area at most (5 - sqrt 5)/10; the eight-point configuration in the sqrt 13 pentagon of Pentagon8/Statement.lean attains (2 sqrt 13 - 7)/3 of its area. No sorry anywhere.
+for _n in ('FiveTri.Release.five_in_triangle', 'FiveTri.five_in_triangle_proof', 'FiveTri.core', 'FiveTri.pent', 'FiveTri.gp3', 'FiveTri.S5_le', 'FiveTri.S4_le', 'FiveTri.sig_le', 'FiveTri.bary', 'Pentagon8.Release.attainment', 'Pentagon8.attainment_proof', 'Pentagon8.minTri_X', 'Pentagon8.volume_K', 'Pentagon8.X_mem', 'Pentagon8.volume_convexHull_strictCCW5'):
+    EXPECT[_n] = ('exact', STD)
+
+# Tetra67: six and seven points in the tetrahedron attain 14/135 and 7/108 (attainment only). No sorry anywhere.
+for _n in ('Tetra67.Release.six_attainment', 'Tetra67.Release.seven_attainment', 'Tetra67.Release.six_exists', 'Tetra67.Release.seven_exists', 'Tetra67.six_all', 'Tetra67.seven_all', 'Tetra67.six_tie', 'Tetra67.seven_tie', 'Tetra67.volT_eq', 'Tetra67.mem_T', 'Tetra67.sdet_cast'):
+    EXPECT[_n] = ('exact', STD)
 
 
 def main(path):

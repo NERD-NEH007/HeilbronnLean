@@ -1,5 +1,5 @@
 name = "HeilbronnLean"
-defaultTargets = ["StressBound", "F9"]
+defaultTargets = ["StressBound", "F9", "FiveTri", "Pentagon8", "Tetra67", "Disk10", "Disk7", "Disk8", "F11"]
 
 # One shared pin for every result: Lean v4.33.0 (lean-toolchain) and this Mathlib revision.
 [[require]]
@@ -15,3 +15,31 @@ globs = ["StressBound.+"]
 [[lean_lib]]
 name = "F9"
 globs = ["F9.+"]
+
+[[lean_lib]]
+name = "FiveTri"
+globs = ["FiveTri.+"]
+
+[[lean_lib]]
+name = "Pentagon8"
+globs = ["Pentagon8.+"]
+
+[[lean_lib]]
+name = "Tetra67"
+globs = ["Tetra67.+"]
+
+[[lean_lib]]
+name = "Disk10"
+globs = ["Disk10.+"]
+
+[[lean_lib]]
+name = "Disk7"
+globs = ["Disk7.+"]
+
+[[lean_lib]]
+name = "Disk8"
+globs = ["Disk8.+"]
+
+[[lean_lib]]
+name = "F11"
+globs = ["F11.+"]

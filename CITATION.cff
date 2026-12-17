@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this library, please cite it as below."
 title: "HeilbronnLean"
-version: "1.1.0"
+version: "1.2.0"
 doi: "10.5281/zenodo.24985575"
-date-released: "2026-12-08"
+date-released: "2026-12-16"
 license: Apache-2.0
 repository-code: "https://github.com/NERD-NEH007/HeilbronnLean"
 authors:
@@ -31,3 +31,10 @@ references:
         given-names: "Ethan"
     year: 2026
     doi: "10.5281/zenodo.24868606"
+  - type: article
+    title: "Eleven points and their convex hull: a proof of optimality for Heilbronn's problem"
+    authors:
+      - family-names: "Hendren"
+        given-names: "Ethan"
+    year: 2026
+    doi: "10.5281/zenodo.24883591"

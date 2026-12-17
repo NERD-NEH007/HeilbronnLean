@@ -3,7 +3,7 @@ message: "If you use this library, please cite it as below."
 title: "HeilbronnLean"
 version: "1.2.0"
 doi: "10.5281/zenodo.24985575"
-date-released: "2026-12-16"
+date-released: "2026-12-17"
 license: Apache-2.0
 repository-code: "https://github.com/NERD-NEH007/HeilbronnLean"
 authors:
@@ -16,6 +16,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.24986725"
     description: "HeilbronnLean v1.1.0"
+  - type: doi
+    value: "10.5281/zenodo.25315068"
+    description: "HeilbronnLean v1.2.0"
 references:
   - type: article
     title: "The smallest triangles at a Heilbronn optimum: a stress bound and a rank conjecture"

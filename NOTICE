@@ -6,3 +6,9 @@ This product is licensed under the Apache License, Version 2.0 (see LICENSE).
 This product includes material from the heilbronn-convex project by Tej Stead
 (Copyright (c) 2026 Tej Stead), distributed under the MIT License. The files concerned, the upstream commit and the
 full MIT license text are listed in THIRD_PARTY_NOTICES.txt.
+
+This product includes RectangularCB/Index.lean, RectangularCB/Determinant.lean and RectangularCB/Complex.lean,
+taken unchanged from FramesLean version 1.6.0 (Copyright 2026 Ethan Hendren, Apache License, Version 2.0;
+10.5281/zenodo.25314307). RectangularCB/Determinant.lean adapts code from Mathlib and keeps its
+copyright header: Copyright (c) 2018 Kenny Lau. Released under the Apache License, Version 2.0. Authors: Kenny Lau,
+Chris Hughes, Anne Baanen.

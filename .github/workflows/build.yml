@@ -1,5 +1,5 @@
 # Build HeilbronnLean from scratch and run its checks: file hashes, the pinned statements, the StressBound statement
-# comparison, a clean build of all nine folders (sorry only in the pinned files and the challenge file, and exactly the
+# comparison, a clean build of all folders (sorry only in the pinned files and the challenge file, and exactly the
 # pinned warning baseline), and the axiom audit. The steps are those of the README's "Build and check" section.
 name: build
 on:
@@ -18,7 +18,7 @@ defaults:
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 22
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - name: Install elan (elan-init.sh of elan v4.5.0, checked; the toolchain comes from lean-toolchain)
@@ -44,6 +44,15 @@ jobs:
             'be175b3b3045eb8af2b0516fc43f8a5fdf3ad030b900271e50ffdb28f64e61da  Disk7/Statement.lean' \
             '8d1b63d915a45bb724db9230cd8e8272bf978977590535096a596d02d3e0f7ab  Disk8/Statement.lean' \
             'f4eb9a5fbf06c6f235f0276b541ae49b3afb62478d157aa84c2a91b892f5a46b  F11/Statement.lean' \
+            '674e4f71793701dbfb0eb5598b2a8b5460425d1bada09aa2d4c4ea81af0a82e8  AreaShare/Statement.lean' \
+            '0a3f47eddbceaf053eb078c0528a3ab53f99d8f621f9194a50fdd4d0f0f0631f  ExactShare/Statement.lean' \
+            '5f187ea88704281ca4a500108a9b05769059571c40271a8c07a51846692c835b  SymmetryLoss/Statement.lean' \
+            '6701b9d7e5750e6a54c9811a37f94588812f3a121690390c3f0c20c13fbaf36d  Encoding/Statement.lean' \
+            'b39566f937f9dd8f1481f3886964758009dd3ad302cfdab2ca9cd1141fe7ace5  ComplexTriangle/Statement.lean' \
+            'ba26037390c4dce96f4371f172d180b61a6eafe2706bb6ad4b36533e0dc1e128  Normalization/Statement.lean' \
+            '739f0bda4f373a0602f3d09cff04abfdfa53a33277679150f0b86299493f93d8  ComplexWindow/Statement.lean' \
+            'f612786c792019761ddb1c00f377348ed1097096ffda7e3e4a1a3bccd066b6b9  PlaneLattice/Statement.lean' \
+            '28aaea4325f49d37eeba5ca6fd6dfb2c057fee79079cc004fb31b5ad39e6c1d3  GaleOdd/Statement.lean' \
             | sha256sum -c | tee -a "$L/shas.txt"
           sha256sum -c SHA256SUMS | tee "$L/sha256sums.log"
           echo "SHA256SUMS: $(grep -c ': OK$' "$L/sha256sums.log") files OK" | tee -a "$L/shas.txt"
@@ -51,7 +60,7 @@ jobs:
           sed 's/^[0-9a-f]\{64\}  //' SHA256SUMS | LC_ALL=C sort > "$L/listed.txt"
           cmp "$L/tracked.txt" "$L/listed.txt" || { echo 'FILE LIST: tracked files and SHA256SUMS differ'; diff "$L/tracked.txt" "$L/listed.txt"; exit 1; }
           echo "FILE LIST OK: every tracked file is in SHA256SUMS" | tee -a "$L/shas.txt"
-          find StressBound F9 FiveTri Pentagon8 Tetra67 Disk10 Disk7 Disk8 F11 -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > "$L/modules.txt"
+          find StressBound F9 FiveTri Pentagon8 Tetra67 Disk10 Disk7 Disk8 F11 AreaShare ExactShare SymmetryLoss RectangularCB Encoding ComplexTriangle Normalization ComplexWindow PlaneLattice GaleOdd -name '*.lean' | LC_ALL=C sort | sed 's#\.lean$##; s#/#.#g' > "$L/modules.txt"
           echo "modules: $(wc -l < "$L/modules.txt")" | tee -a "$L/shas.txt"
       - name: StressBound statement comparison (released statements against the pinned ones)
         timeout-minutes: 1
@@ -71,13 +80,13 @@ jobs:
           { lean --version; lake --version; } | tee -a "$L/shas.txt"
           cp lake-manifest.json "$L/lake-manifest.json.txt"
       - name: Clean build of all folders, and the build check
-        timeout-minutes: 16
+        timeout-minutes: 75
         run: |
           L="$RUNNER_TEMP/logs"
-          lake build StressBound F9 FiveTri Pentagon8 Tetra67 Disk10 Disk7 Disk8 F11 2>&1 | tee "$L/build.log"
+          lake build StressBound F9 FiveTri Pentagon8 Tetra67 Disk10 Disk7 Disk8 F11 AreaShare ExactShare SymmetryLoss RectangularCB Encoding ComplexTriangle Normalization ComplexWindow PlaneLattice GaleOdd 2>&1 | tee "$L/build.log"
           bash ci/check_build.sh "$L/build.log" "$L/modules.txt" | tee "$L/check.log"
       - name: Axiom audit against the expected table
-        timeout-minutes: 6
+        timeout-minutes: 15
         run: |
           L="$RUNNER_TEMP/logs"
           for f in StressBound/AxiomAudit.lean \
@@ -90,7 +99,16 @@ jobs:
               Disk10/AxiomAudit.lean \
               Disk7/AxiomAudit.lean \
               Disk8/AxiomAudit.lean \
-              F11/AxiomAudit.lean; do
+              F11/AxiomAudit.lean \
+              AreaShare/AxiomAudit.lean \
+              ExactShare/AxiomAudit.lean \
+              SymmetryLoss/AxiomAudit.lean \
+              Encoding/AxiomAudit.lean \
+              ComplexTriangle/AxiomAudit.lean \
+              Normalization/AxiomAudit.lean \
+              ComplexWindow/AxiomAudit.lean \
+              PlaneLattice/AxiomAudit.lean \
+              GaleOdd/AxiomAudit.lean; do
             echo "== $f" >> "$L/audit.log"
             lake env lean "$f" 2>&1 | tee -a "$L/audit.log"
           done

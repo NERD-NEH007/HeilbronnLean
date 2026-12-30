@@ -1,11 +1,11 @@
 name = "HeilbronnLean"
-defaultTargets = ["StressBound", "F9", "FiveTri", "Pentagon8", "Tetra67", "Disk10", "Disk7", "Disk8", "F11"]
+defaultTargets = ["StressBound", "F9", "FiveTri", "Pentagon8", "Tetra67", "Disk10", "Disk7", "Disk8", "F11", "AreaShare", "ExactShare", "SymmetryLoss", "RectangularCB", "Encoding", "ComplexTriangle", "Normalization", "ComplexWindow", "PlaneLattice", "GaleOdd"]
 
-# One shared pin for every result: Lean v4.33.0 (lean-toolchain) and this Mathlib revision.
+# One shared pin for every result: Lean v4.33.1 (lean-toolchain) and this Mathlib revision (Mathlib tag v4.33.1).
 [[require]]
 name = "mathlib"
 git = "https://github.com/leanprover-community/mathlib4.git"
-rev = "db584cd6d46c92f209a44c0f1c829460d327499d"
+rev = "0df444a360eaa60ab8c11dca51a86af692955474"
 
 # One library per result, one folder and one namespace each.
 [[lean_lib]]
@@ -43,3 +43,43 @@ globs = ["Disk8.+"]
 [[lean_lib]]
 name = "F11"
 globs = ["F11.+"]
+
+[[lean_lib]]
+name = "AreaShare"
+globs = ["AreaShare.+"]
+
+[[lean_lib]]
+name = "ExactShare"
+globs = ["ExactShare.+"]
+
+[[lean_lib]]
+name = "SymmetryLoss"
+globs = ["SymmetryLoss.+"]
+
+[[lean_lib]]
+name = "RectangularCB"
+globs = ["RectangularCB.+"]
+
+[[lean_lib]]
+name = "Encoding"
+globs = ["Encoding.+"]
+
+[[lean_lib]]
+name = "ComplexTriangle"
+globs = ["ComplexTriangle.+"]
+
+[[lean_lib]]
+name = "Normalization"
+globs = ["Normalization.+"]
+
+[[lean_lib]]
+name = "ComplexWindow"
+globs = ["ComplexWindow.+"]
+
+[[lean_lib]]
+name = "PlaneLattice"
+globs = ["PlaneLattice.+"]
+
+[[lean_lib]]
+name = "GaleOdd"
+globs = ["GaleOdd.+"]

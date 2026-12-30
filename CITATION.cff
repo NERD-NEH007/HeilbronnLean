@@ -1,9 +1,9 @@
 cff-version: 1.2.0
 message: "If you use this library, please cite it as below."
 title: "HeilbronnLean"
-version: "1.2.0"
+version: "1.3.0"
 doi: "10.5281/zenodo.24985575"
-date-released: "2026-12-17"
+date-released: "YYYY-MM-DD"
 license: Apache-2.0
 repository-code: "https://github.com/NERD-NEH007/HeilbronnLean"
 authors:
@@ -19,6 +19,9 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.25315068"
     description: "HeilbronnLean v1.2.0"
+  - type: doi
+    value: "10.5281/zenodo.NNNNNNNN"
+    description: "HeilbronnLean v1.3.0"
 references:
   - type: article
     title: "The smallest triangles at a Heilbronn optimum: a stress bound and a rank conjecture"
@@ -41,3 +44,24 @@ references:
         given-names: "Ethan"
     year: 2026
     doi: "10.5281/zenodo.24883591"
+  - type: article
+    title: "The least squared-area share of six, seven and eight planar points"
+    authors:
+      - family-names: "Hendren"
+        given-names: "Ethan"
+    year: 2026
+    doi: "10.5281/zenodo.25512390"
+  - type: article
+    title: "Heilbronn's triangle problem in the complex plane C^2 and the least minor of complex frames"
+    authors:
+      - family-names: "Hendren"
+        given-names: "Ethan"
+    year: 2026
+    doi: "10.5281/zenodo.25516360"
+  - type: article
+    title: "Heilbronn's problem for n points in R^{n-3}"
+    authors:
+      - family-names: "Hendren"
+        given-names: "Ethan"
+    year: 2026
+    doi: "10.5281/zenodo.25382173"
